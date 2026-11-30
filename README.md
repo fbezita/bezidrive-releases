@@ -1,5 +1,7 @@
 # BeziDrive Releases
 
+**[처음 설치자용 종합 가이드](first-time-setup-guide.md)**에서 Android Auto 초기 설정, 차량 브라우저 연결, Gemini API 키 발급 및 Azure Speech 키·지역 설정을 확인하실 수 있습니다.
+
 ## 처음 사용하실 때
 
 1. 내부 테스터는 초대받은 Google 계정으로 Google Play에서 BeziDrive를 설치해 주세요. APK로 설치하실 분은 이 저장소의 [Releases](https://github.com/fbezita/bezidrive-releases/releases)에서 배포 파일을 받으실 수 있습니다.
