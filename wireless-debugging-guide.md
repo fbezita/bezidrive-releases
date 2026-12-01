@@ -1,49 +1,55 @@
-# BeziDrive wireless debugging setup
+# BeziDrive 무선 디버깅 설정 가이드
 
-BeziDrive runs its own privileged service and does not require the Shizuku app.
-Wireless debugging pairing authorizes that local privileged service. It is
-separate from the six-digit browser pairing code used by Tesla to establish a
-local WebRTC session.
+차량 화면에서 휴대폰 앱을 실행하거나 미러링하려면 휴대폰과 BeziDrive를 처음 한 번 페어링해 주세요. BeziDrive에 내장된 권한 서비스를 사용하므로 PC나 Shizuku 앱을 따로 준비할 필요는 없습니다. 아래 화면은 삼성 갤럭시의 개발 빌드에서 촬영해 앱 이름이 **BeziDrive Debug**로 표시됩니다.
 
-## First-time Android pairing
+## 1. 휴대폰에서 개발자 옵션 켜기
 
-1. Enable **Developer options** on the phone.
-2. In BeziDrive, tap **Open Wireless debugging settings**.
-3. Enable **Wireless debugging** and choose **Pair device with pairing code**.
-4. Pull down the notification shade without leaving Settings.
-5. Tap **Enter pairing code** in the BeziDrive notification and enter the
-   six-digit code shown by Android.
-6. Return to BeziDrive after the completion notification appears.
+1. BeziDrive에서 **휴대폰 앱 실행 설정 → 휴대전화 정보 열기**를 누르세요.
+2. 삼성 갤럭시에서는 **소프트웨어 정보 → 빌드번호**를 7번 누르세요.
+3. 개발자 모드가 켜졌다는 안내가 뜨면 BeziDrive로 돌아오세요. 이미 켰는데도 1단계가 계속 보이면 **이미 켜져 있어요**를 누르세요.
 
-BeziDrive stores its ADB identity in the Android Keystore. Normal launches
-reconnect automatically while Wireless debugging remains available. After a
-phone reboot, BeziDrive waits for Wi-Fi and reconnects in the background. You
-only need to open BeziDrive if an automatic recovery notification appears.
+<img src="images/first-run/07-phone-apps-setup.jpg" alt="휴대폰 앱 실행 설정에서 휴대전화 정보 열기 버튼이 보이는 화면" width="300">
 
-## Tesla browser pairing
+## 2. 무선 디버깅 켜기
 
-1. Tap **Start server** in BeziDrive and connect Tesla to the phone hotspot or the
-   same Wi-Fi network.
-2. Open `https://drive.fbezita.com` in the Tesla browser.
-3. On first use, approve the matching browser code on the phone that started
-   the server. If the browser shows a phone approval button, use it to request
-   a code. If the code is missing from the phone’s approval list, enter it
-   manually on the phone. The browser’s PIN option accepts the separate six-digit
-   pairing code displayed by BeziDrive.
-4. The browser remembers a reconnect credential. Later sessions resume without
-   entering a code while that credential remains valid.
+휴대폰을 Wi-Fi에 연결하고 BeziDrive에서 **무선 디버깅 설정 열기**를 누르세요.
 
-The public site carries only the page and SDP/ICE signaling. Video, audio,
-input, app lists, icons, and control messages use the local WebRTC connection.
+<img src="images/first-run/09-pairing-step.jpg" alt="BeziDrive의 무선 디버깅 페어링 단계와 설정 열기 버튼" width="300">
 
-## Troubleshooting
+처음에는 **알림** 권한을 허용해 주세요. 다음 단계에서 이 알림에 페어링 코드를 입력합니다. Android 17 이상에서 **근처 기기** 권한도 요청하면 함께 허용해 주세요.
 
-- Keep the Android pairing dialog open until BeziDrive reports success.
-- If no Android code-entry action appears, allow BeziDrive notifications and
-  local-network access, then reopen the pairing dialog.
-- If Android revoked the ADB pairing, tap **Try again** in BeziDrive and repeat
-  the first-time Android pairing steps.
-- If the Tesla browser cannot reconnect, make sure mirroring is running on the
-  phone and reload `drive.fbezita.com`. If the browser displays **Approve again
-  on your phone**, use that action to restart browser approval. A successful
-  approval still requires a working local network path for the video stream.
+<img src="images/first-run/10-notification-permission.jpg" alt="BeziDrive 알림 권한 요청 창" width="260"> <img src="images/first-run/11-nearby-devices-permission.jpg" alt="근처 기기 권한 요청 창" width="260">
+
+개발자 옵션에서 **무선 디버깅** 스위치를 켜세요. 이어서 **무선 디버깅** 항목 이름을 눌러 상세 화면을 여세요.
+
+<img src="images/first-run/12-wireless-debugging-settings.jpg" alt="삼성 개발자 옵션의 무선 디버깅 항목과 스위치" width="300">
+
+## 3. Android가 표시한 코드를 BeziDrive 알림에 입력하기
+
+1. 무선 디버깅 상세 화면에서 **페어링 코드로 기기 페어링**을 누르세요. 휴대폰에 6자리 코드가 표시됩니다.
+2. **코드가 보이는 창을 열어 둔 채** 화면 위에서 아래로 쓸어 알림창을 펼치세요.
+3. BeziDrive 알림에서 **페어링 코드 입력**을 누르고 방금 Android가 표시한 6자리를 입력하세요.
+4. 완료 알림을 확인한 뒤 BeziDrive로 돌아오세요. 앱이 자동으로 권한 서비스에 연결합니다.
+
+BeziDrive는 페어링에 사용한 키를 Android 키 저장소에 보관합니다. 무선 디버깅을 사용할 수 있으면 다음 실행 때 자동으로 다시 연결합니다. 재부팅 후에는 Wi-Fi 연결을 기다리며, 자동 복구를 위한 안내 알림이 뜨면 BeziDrive를 열어 주세요.
+
+## 4. 테슬라 브라우저 연결하기
+
+위에서 입력한 6자리는 휴대폰의 무선 디버깅용 코드입니다. 차량 브라우저를 처음 연결할 때는 다음 절차로 별도 승인해 주세요.
+
+1. 차량을 휴대폰 핫스팟이나 휴대폰과 같은 Wi-Fi에 연결하고 BeziDrive에서 사용할 모드를 시작하세요.
+2. 차량 브라우저에서 [drive.fbezita.com](https://drive.fbezita.com)을 여세요.
+3. 브라우저에 표시된 코드가 휴대폰의 승인 요청과 일치하는지 확인하고 승인하세요. 요청이 보이지 않으면 브라우저에서 휴대폰 승인을 다시 요청하거나, 브라우저에 표시된 코드를 휴대폰 승인 화면에 직접 입력하세요.
+4. 브라우저에서 **PIN으로 연결**을 선택했다면 반대로 **BeziDrive에 표시된 브라우저용 PIN**을 차량에 입력하세요.
+
+승인 정보가 유효한 동안 브라우저는 코드를 다시 입력하지 않고 연결됩니다. 웹사이트는 페이지와 연결 협상 정보를 제공하고, 영상·음성·터치·앱 목록은 로컬 WebRTC 연결로 전달합니다.
+
+## 연결이 잘 안 될 때
+
+- **코드를 입력할 알림이 없을 때** 휴대폰의 **설정 → 애플리케이션 → BeziDrive → 알림**에서 알림을 켜세요. 근처 기기 권한이 필요한 기기에서는 해당 권한도 허용한 뒤 무선 디버깅 페어링 창을 다시 여세요.
+- **페어링 후 연결이 끊겼을 때** Wi-Fi와 무선 디버깅이 켜져 있는지 확인하고 **다시 연결**을 누르세요. Android에서 페어링 기록을 삭제했다면 **새로 페어링**을 눌러 새 코드를 입력하세요.
+- **차량 브라우저만 연결되지 않을 때** 휴대폰에서 해당 모드가 실행 중인지, 차량과 휴대폰이 같은 네트워크에 있는지 확인하세요. 차량 브라우저를 새로고침하고 **휴대폰에서 다시 승인**이 표시되면 누르세요.
+
+<img src="images/first-run/13-open-app-settings.jpg" alt="BeziDrive 앱 알림 설정에서 알림 허용을 켜는 화면" width="300">
+
+[처음 설치자용 종합 가이드로 돌아가기](first-time-setup-guide.md)
