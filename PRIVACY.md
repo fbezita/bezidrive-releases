@@ -15,7 +15,7 @@ BeziDrive processes the following data on the Android device and in the connecte
 - optional Bluetooth vehicle data such as speed, battery level and range. The phone stores the Tesla BLE key pair and paired vehicle details. The phone sends a random phone ID and commands for enabled features to S3XY Commander;
 - optional audio from selected application UIDs;
 - touch and text input sent by the browser;
-- installed application names and icons used by the launcher;
+- names, package names and icons of apps with launcher icons, and information about browsers that can open HTTPS links;
 - notification title, text, sender, app name, and timestamp when notification access is enabled;
 - local diagnostic logs, which the user can optionally upload for support.
 
@@ -25,7 +25,7 @@ The phone and approved browser exchange screen and audio streams, input, app lis
 
 BeziDrive can make these external network requests:
 
-- Update checks use Google Play or GitHub depending on how you installed the app. Automatic Android Auto certificate setup downloads files from GitHub.
+- Google Play handles updates for Play installations. If you installed an APK, BeziDrive checks GitHub Releases for new versions. Tapping the update notice on the home screen opens that version’s page in your browser, where you can download and install the APK yourself. Automatic Android Auto certificate setup downloads files from GitHub.
 - At startup, Firebase Remote Config retrieves Kakao and TMAP API keys. Google processes a Firebase installation ID, country and language codes, time zone, platform and OS versions, app ID, package name and SDK version to deliver settings and maintain the service. See [Firebase disclosures](https://firebase.google.com/docs/android/play-data-disclosure).
 - For pairing and WebRTC setup, `drive.fbezita.com` receives a shortened hash of the Android ID, local network addresses, browser approval and connection information. Reconnection credentials allow an approved browser to reconnect.
 - For Commander access, the same server verifies the participation code at registration and checks a signed request with an installation public key and, when required, app verification evidence. It keeps a key-derived identifier and registration, renewal and revocation records.
@@ -51,11 +51,10 @@ Pairing and signaling establish the connection used to send video, audio, touch,
 | Microphone/audio capture | Capture selected app audio or pass phone microphone audio to Android Auto for voice interaction |
 | Local network, Wi-Fi, and hotspot | Connect the phone and Tesla browser |
 | Bluetooth | Optional Tesla detection, Tesla BLE key registration, vehicle status and Commander communication. Android 11 may require fine location permission for BLE scanning |
-| Installed apps | Populate the virtual-display launcher |
-| Notification access | Optional notification overlay and in-session history |
+| App list and browsers | Show apps with launcher icons in the connected browser and find a browser for HTTPS links |
+| Notification access | Show selected notifications, keep a history during the session and read destinations from supported navigation alerts when enabled |
 | Foreground service and wake lock | Keep an active mirroring session running |
 | Approximate location while the app is in use | Local forecasts and automatic day/night mode |
-| Accessibility service (optional) | Read destination text from Naver Map and Kakao Navi only, for destination lookup and transfer. You can turn it off in Android accessibility settings. |
 
 You can leave optional access off. Clearing app data removes local settings, keys and history. It does not delete server records or remove a key registered in the vehicle.
 
@@ -78,7 +77,7 @@ BeziDrive는 기능 제공을 위해 Android 기기와 연결된 브라우저에
 - 차량을 블루투스로 연결한 경우 속도, 배터리 잔량, 주행 가능 거리 등 차량 정보. 휴대폰에 Tesla BLE 키와 연결한 차량 정보를 저장합니다. S3XY Commander에는 임의로 만든 휴대폰 식별자와 설정한 기능에 필요한 명령을 보냅니다.
 - 선택한 앱의 소리(오디오 스트리밍을 켠 경우)
 - 브라우저에서 전송한 터치 및 텍스트 입력
-- 런처에 표시할 설치 앱 이름과 아이콘
+- 실행 아이콘이 있는 앱의 이름, 패키지 이름과 아이콘, HTTPS 링크를 열 수 있는 브라우저 정보
 - 알림 접근 권한을 켠 경우 알림 제목, 본문, 발신자, 앱 이름과 시각
 - 로컬 진단 로그 및 사용자가 고객 지원을 위해 선택적으로 업로드한 로그
 
@@ -88,7 +87,7 @@ BeziDrive는 기능 제공을 위해 Android 기기와 연결된 브라우저에
 
 BeziDrive는 다음 외부 네트워크 요청을 수행할 수 있습니다.
 
-- 설치 경로에 따라 Google Play 또는 GitHub에서 업데이트를 확인합니다. Android Auto 인증서를 자동으로 받을 때는 GitHub에서 파일을 내려받습니다.
+- Google Play에서 설치한 앱은 Play에서 업데이트합니다. APK로 설치한 경우 BeziDrive는 GitHub Releases에서 새 버전을 확인합니다. 홈 화면의 새 버전 안내를 누르면 브라우저에서 해당 버전 페이지가 열립니다. 그곳에서 사용자가 직접 APK를 내려받아 설치합니다. Android Auto 인증서를 자동으로 받을 때는 GitHub에서 파일을 내려받습니다.
 - 앱을 시작하면 Firebase Remote Config로 카카오와 TMAP 검색용 API 키를 받습니다. Google은 설정을 전달하고 서비스를 유지하기 위해 Firebase 설치 ID, 국가·언어 코드, 시간대, 플랫폼·운영체제 버전, 앱 ID, 패키지 이름, SDK 버전을 처리합니다. [Firebase 안내](https://firebase.google.com/docs/android/play-data-disclosure)에서 자세히 볼 수 있습니다.
 - 브라우저를 등록하고 연결할 때 Android ID를 해시로 바꿔 앞부분만 쓴 기기 식별자, 내부 네트워크 주소, 브라우저 승인 정보와 연결 정보를 `drive.fbezita.com`으로 보냅니다. 승인한 브라우저는 재연결용 인증 정보로 다시 접속할 수 있습니다.
 - Commander를 등록할 때 같은 서버에서 참여코드를 확인합니다. 이용 권한을 확인할 때 설치별 공개키와 서명, 필요한 경우 앱 검증 자료도 보냅니다. 서버에 공개키로 만든 식별자와 등록·갱신·해지 기록이 남습니다.
@@ -114,11 +113,10 @@ Gemini와 Azure Speech 키는 Android Keystore로 보호해 휴대폰에 보관�
 | 마이크와 오디오 녹음 | 선택한 앱 소리를 브라우저로 보내거나 음성 대화 중 휴대폰 마이크 소리를 Android Auto에 전달 |
 | 로컬 네트워크, Wi-Fi, 핫스팟 | 휴대폰과 Tesla 브라우저 연결 |
 | Bluetooth | Tesla 접근·연결 감지, Tesla BLE 키 등록, 차량 상태 확인과 Commander 통신. Android 11에서는 주변 기기를 찾을 때 정확한 위치 권한이 필요할 수 있습니다. |
-| 설치된 앱 | 차량 화면에서 열 수 있는 앱 목록 표시 |
-| 알림 접근 | 선택한 앱의 알림 표시와 연결 중 기록 보관 |
+| 앱 목록과 브라우저 | 실행 아이콘이 있는 앱을 차량 화면에 표시하고 HTTPS 링크를 열 브라우저 찾기 |
+| 알림 접근 | 선택한 앱의 알림 표시와 연결 중 기록 보관, 목적지 감지를 켠 경우 내비 안내 알림에서 목적지 읽기 |
 | 포그라운드 서비스와 WakeLock | 활성 미러링 세션 유지 |
 | 앱 사용 중 대략적 위치 | 현재 지역 날씨 안내와 주간·야간 화면 자동 전환 |
-| 접근성 서비스(선택) | 네이버지도와 카카오내비 화면에서만 목적지 글자를 읽어 목적지 검색과 전송에 사용합니다. Android 접근성 설정에서 끌 수 있습니다. |
 
 관련 기능을 사용하지 않으면 선택 권한은 허용하지 않아도 됩니다. 앱 데이터를 지우면 휴대폰에 저장한 설정, 키, 기록이 삭제됩니다. 서버 기록과 차량에 등록된 키는 따로 삭제해야 합니다.
 
