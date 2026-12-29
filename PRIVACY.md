@@ -2,7 +2,7 @@
 
 ## English
 
-Developer: fbezita · App: BeziDrive · Effective date: December 29, 2026
+Developer: fbezita · App: BeziDrive · Effective date: December 30, 2026
 
 BeziDrive does not require a BeziDrive account. It has no advertising, analytics, crash-reporting or tracking SDKs. It does not upload the projected video or audio stream to BeziDrive servers.
 
@@ -64,7 +64,7 @@ Email fbezita@gmail.com with the data you want removed and, for uploaded logs, t
 
 ## 한국어
 
-개발자 fbezita · 앱 BeziDrive · 시행일 2026년 12월 29일
+개발자 fbezita · 앱 BeziDrive · 시행일 2026년 12월 30일
 
 BeziDrive는 회원 가입 없이 사용합니다. 광고, 사용 분석, 오류 보고, 추적용 SDK를 쓰지 않습니다. 차량 화면에 나오는 영상과 소리는 BeziDrive 서버에 올리지 않습니다.
 
